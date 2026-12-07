@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { ContactShadows, Line, MeshReflectorMaterial } from '@react-three/drei';
 import { CanvasTexture, DoubleSide, Object3D, SRGBColorSpace } from 'three';
 import { positionCurve, targetCurve } from '../../lib/cameraPath';
+import Artworks, { loadedThumbnailCount } from './Artworks';
 
 function Box({position, size, color = '#f6f3ed', roughness = 1}: {position: [number,number,number], size: [number,number,number], color?: string, roughness?: number}) {
  return <mesh position={position} receiveShadow castShadow><boxGeometry args={size}/><meshStandardMaterial color={color} roughness={roughness}/></mesh>;
@@ -71,12 +72,12 @@ function DebugLines({enabled}: {enabled: boolean}) {
  return <><Line points={lines.position} color="#bc6145" lineWidth={3}/><Line points={lines.target} color="#3b8581" lineWidth={3}/></>;
 }
 function CameraSetup({debug, onDebug}: {debug:boolean; onDebug:(s:string)=>void}) {
- const {camera} = useThree(); const frames = useRef(0);
+ const {camera} = useThree(); const elapsed = useRef(0);
  const target = useMemo(() => targetCurve.getPointAt(0), []);
  useEffect(() => { camera.position.copy(positionCurve.getPointAt(0)); camera.lookAt(target); camera.updateProjectionMatrix(); }, [camera,target]);
- useFrame(() => { if (debug && frames.current++ % 15 === 0) { const p = camera.position; onDebug(`Progress  0.000 (static M1)\nCamera    ${p.x.toFixed(2)}, ${p.y.toFixed(2)}, ${p.z.toFixed(2)} m\nLook at   ${target.x.toFixed(2)}, ${target.y.toFixed(2)}, ${target.z.toFixed(2)} m`); } });
+ useFrame((_, delta) => { elapsed.current += delta; if (debug && elapsed.current >= 0.5) { elapsed.current = 0; const p = camera.position; onDebug(`Progress  0.000 (static M2)\nCamera    ${p.x.toFixed(2)}, ${p.y.toFixed(2)}, ${p.z.toFixed(2)} m\nLook at   ${target.x.toFixed(2)}, ${target.y.toFixed(2)}, ${target.z.toFixed(2)} m\nTextures  ${loadedThumbnailCount.current}`); } });
  return null;
 }
 export default function Gallery({debug, onDebug}: {debug:boolean; onDebug:(s:string)=>void}) {
- return <Canvas shadows frameloop="always" dpr={[1, 2]} camera={{position:[0,1.6,7], fov:54, near:0.1, far:70}} gl={{antialias:true}}><Room/><CameraSetup debug={debug} onDebug={onDebug}/><DebugLines enabled={debug}/></Canvas>;
+ return <Canvas shadows frameloop="always" dpr={[1, 2]} camera={{position:[0,1.6,7], fov:54, near:0.1, far:70}} gl={{antialias:true}}><Room/><Artworks/><CameraSetup debug={debug} onDebug={onDebug}/><DebugLines enabled={debug}/></Canvas>;
 }

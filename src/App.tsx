@@ -7,8 +7,8 @@ export default function App() {
  return <main className="gallery-shell">
    <div className="canvas-wrap"><Gallery debug={debug} onDebug={setInfo}/></div>
    <header className="site-header"><div className="wordmark">lazyhazybee<span className="wordmark-dot">.</span></div><div className="header-right"><span className="header-line"/>THE VIRTUAL GALLERY</div></header>
-   <div className="corner-note"><span className="note-index">01 / THE SPACE</span><h1>A quiet space<br/><em>for looking.</em></h1><p>The gallery is taking shape.<br/>Artworks and the walk are coming next.</p></div>
-   <div className="bottom-bar"><span>AN ARTIST'S WORLD, IN PROGRESS</span><span className="bottom-right">MILESTONE 01 <span className="bottom-separator">/</span> THE ROOM</span></div>
+   <div className="corner-note"><span className="note-index">02 / THE COLLECTION</span><h1>A world of<br/><em>little wonders.</em></h1><p>A first look at the collection.<br/>The walk through the gallery is coming next.</p></div>
+   <div className="bottom-bar"><span>AN ARTIST'S WORLD, IN PROGRESS</span><span className="bottom-right">MILESTONE 02 <span className="bottom-separator">/</span> THE COLLECTION</span></div>
    {import.meta.env.DEV && debug && <aside className="debug" aria-label="Camera path debug"><strong>CAMERA DEBUG · D TO CLOSE</strong><pre>{info}</pre><div><span className="red">●</span> position curve &nbsp; <span className="teal">●</span> target curve</div></aside>}
  </main>;
 }
