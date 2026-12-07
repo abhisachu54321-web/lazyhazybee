@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, type RefObject } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { ContactShadows, Line, MeshReflectorMaterial } from '@react-three/drei';
-import { CanvasTexture, DoubleSide, Object3D, SRGBColorSpace } from 'three';
-import { positionCurve, targetCurve } from '../../lib/cameraPath';
+import { CanvasTexture, DoubleSide, Object3D, SRGBColorSpace, Vector3 } from 'three';
+import { CAMERA_DAMPING, positionCurve, targetCurve } from '../../lib/cameraPath';
+import { cameraMotion } from '../../lib/cameraMotion';
 import Artworks, { loadedThumbnailCount } from './Artworks';
 
 function Box({position, size, color = '#f6f3ed', roughness = 1}: {position: [number,number,number], size: [number,number,number], color?: string, roughness?: number}) {
@@ -71,13 +72,27 @@ function DebugLines({enabled}: {enabled: boolean}) {
  if (!enabled) return null;
  return <><Line points={lines.position} color="#bc6145" lineWidth={3}/><Line points={lines.target} color="#3b8581" lineWidth={3}/></>;
 }
-function CameraSetup({debug, onDebug}: {debug:boolean; onDebug:(s:string)=>void}) {
- const {camera} = useThree(); const elapsed = useRef(0);
- const target = useMemo(() => targetCurve.getPointAt(0), []);
- useEffect(() => { camera.position.copy(positionCurve.getPointAt(0)); camera.lookAt(target); camera.updateProjectionMatrix(); }, [camera,target]);
- useFrame((_, delta) => { elapsed.current += delta; if (debug && elapsed.current >= 0.5) { elapsed.current = 0; const p = camera.position; onDebug(`Progress  0.000 (static M2)\nCamera    ${p.x.toFixed(2)}, ${p.y.toFixed(2)}, ${p.z.toFixed(2)} m\nLook at   ${target.x.toFixed(2)}, ${target.y.toFixed(2)}, ${target.z.toFixed(2)} m\nTextures  ${loadedThumbnailCount.current}`); } });
+function CameraSetup({debug, debugInfo}: {debug:boolean; debugInfo:RefObject<HTMLPreElement>}) {
+ const {camera, size} = useThree(); const elapsed = useRef(0);
+ useEffect(() => { if ('fov' in camera) { camera.fov = size.width <= 600 ? 78 : 54; camera.updateProjectionMatrix(); } }, [camera, size.width]);
+ const target = useMemo(() => new Vector3(), []);
+ const position = useMemo(() => new Vector3(), []);
+ useFrame((_, delta) => {
+  if (!cameraMotion.initialized) return;
+  const alpha = 1 - Math.pow(1 - CAMERA_DAMPING, Math.min(delta, 0.1) * 60);
+  cameraMotion.damped += (cameraMotion.progress - cameraMotion.damped) * alpha;
+  if (Math.abs(cameraMotion.progress-cameraMotion.damped) < 0.000001) cameraMotion.damped = cameraMotion.progress;
+  positionCurve.getPointAt(cameraMotion.damped, position);
+  targetCurve.getPointAt(cameraMotion.damped, target);
+  camera.position.copy(position); camera.lookAt(target);
+  elapsed.current += delta;
+  if (debug && debugInfo.current && elapsed.current >= 0.25) {
+   elapsed.current = 0;
+   debugInfo.current.textContent = `Progress  ${cameraMotion.progress.toFixed(4)}\nDamped    ${cameraMotion.damped.toFixed(4)}\nCamera    ${position.x.toFixed(2)}, ${position.y.toFixed(2)}, ${position.z.toFixed(2)} m\nLook at   ${target.x.toFixed(2)}, ${target.y.toFixed(2)}, ${target.z.toFixed(2)} m\nTextures  ${loadedThumbnailCount.current}`;
+  }
+ });
  return null;
 }
-export default function Gallery({debug, onDebug}: {debug:boolean; onDebug:(s:string)=>void}) {
- return <Canvas shadows frameloop="always" dpr={[1, 2]} camera={{position:[0,1.6,7], fov:54, near:0.1, far:70}} gl={{antialias:true}}><Room/><Artworks/><CameraSetup debug={debug} onDebug={onDebug}/><DebugLines enabled={debug}/></Canvas>;
+export default function Gallery({debug, debugInfo}: {debug:boolean; debugInfo:RefObject<HTMLPreElement>}) {
+ return <Canvas shadows frameloop="always" dpr={[1, 2]} camera={{position:[0,1.6,7], fov:54, near:0.1, far:70}} gl={{antialias:true}}><Room/><Artworks/><CameraSetup debug={debug} debugInfo={debugInfo}/><DebugLines enabled={debug}/></Canvas>;
 }
