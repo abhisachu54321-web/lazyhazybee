@@ -10,7 +10,7 @@ export const artworks: Artwork[] = [
   { id: '01', title: 'Quiet Study', medium: 'Pencil sketch', year: 2021, description: 'A locally generated placeholder, awaiting the original artwork.',
     thumbSrc: '/artworks/01.svg', // REPLACE WITH REAL ARTWORK
     fullSrc: '/artworks/01.svg', // REPLACE WITH REAL ARTWORK
-    width: 0.73, height: 0.93, position: [-1.7350, 1.57, 5.0000], rotation: [0, 1.570796, 0], frame: 'oak' },
+    width: 0.73, height: 0.93, position: [-1.7350, 1.57, 3.8000], rotation: [0, 1.570796, 0], frame: 'oak' },
   { id: '02', title: 'A Familiar Face', medium: 'Portrait', year: 2022, description: 'A locally generated placeholder, awaiting the original artwork.',
     thumbSrc: '/artworks/02.svg', // REPLACE WITH REAL ARTWORK
     fullSrc: '/artworks/02.svg', // REPLACE WITH REAL ARTWORK

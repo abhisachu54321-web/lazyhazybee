@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
+import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { CanvasTexture, LinearMipmapLinearFilter, SRGBColorSpace, Texture, TextureLoader, Vector3, Group } from 'three';
 import { artworks, type Artwork } from '../../data/artworks';
 
-// Load when closer than 10m, release after moving beyond 12m. Avoid boundary thrashing.
-export const THUMB_LOAD_DISTANCE = 10;
-export const THUMB_UNLOAD_DISTANCE = 12;
+// Load when closer than 15m, release after moving beyond 17m. Avoid boundary thrashing.
+export const THUMB_LOAD_DISTANCE = 15;
+export const THUMB_UNLOAD_DISTANCE = 17;
 export const loadedThumbnailCount = { current: 0 };
 
 function Label({ artwork }: { artwork: Artwork }) {
@@ -26,7 +26,17 @@ function Label({ artwork }: { artwork: Artwork }) {
  const z=curved ? 1.35*(1-Math.cos(angle)) : 0.016;
  return <mesh position={[x,-artwork.height/2+0.09,z]} rotation={[0,-angle,0]}><planeGeometry args={[labelW,labelW*200/512]}/><meshBasicMaterial map={tex} toneMapped={false}/></mesh>;
 }
-function Frame({artwork, shadow}: {artwork:Artwork; shadow: Texture}) {
+function Frame({artwork, shadow, onOpen}: {artwork:Artwork; shadow: Texture; onOpen:(a:Artwork,returnFocus:HTMLElement|null)=>void}) {
+ const [hover,setHover]=useState(false);
+ const press=useRef<{x:number;y:number;time:number;scroll:number;id:number;moved:boolean;focus:HTMLElement|null}|null>(null);
+ useEffect(()=>{
+  const move=(e:PointerEvent)=>{const p=press.current;if(p && p.id===e.pointerId && Math.hypot(e.clientX-p.x,e.clientY-p.y)>=8)p.moved=true;};
+  const cancel=()=>{if(press.current)press.current.moved=true;};
+  window.addEventListener('pointermove',move,{passive:true});window.addEventListener('scroll',cancel,{passive:true});window.addEventListener('wheel',cancel,{passive:true});window.addEventListener('pointercancel',cancel,{passive:true});
+  return ()=>{window.removeEventListener('pointermove',move);window.removeEventListener('scroll',cancel);window.removeEventListener('wheel',cancel);window.removeEventListener('pointercancel',cancel);document.body.style.cursor='';};
+ },[]);
+ const down=(e:ThreeEvent<PointerEvent>)=>{e.stopPropagation();const n=e.nativeEvent;press.current={x:n.clientX,y:n.clientY,time:performance.now(),scroll:window.scrollY,id:n.pointerId,moved:false,focus:document.activeElement instanceof HTMLElement ? document.activeElement : null};};
+ const up=(e:ThreeEvent<PointerEvent>)=>{e.stopPropagation();const n=e.nativeEvent,p=press.current;press.current=null;if(p && p.id===n.pointerId && !p.moved && Math.hypot(n.clientX-p.x,n.clientY-p.y)<8 && performance.now()-p.time<300 && Math.abs(window.scrollY-p.scroll)<1)onOpen(artwork,p.focus);};
  const [near,setNear]=useState(false); const [texture,setTexture]=useState<Texture|null>(null);
  const nearRef=useRef(false); const clock=useRef(0); const group=useRef<Group>(null);
  const {gl}=useThree(); const world=useMemo(()=>new Vector3(),[]);
@@ -48,7 +58,8 @@ function Frame({artwork, shadow}: {artwork:Artwork; shadow: Texture}) {
  },[near,artwork,gl]);
  const w=artwork.width,h=artwork.height; const border=artwork.width<0.5?0.018:0.035;const mat=artwork.width<0.5?0.018:0.055;
  const frameColor={black:'#252620',oak:'#a88761',white:'#d8d2c6'}[artwork.frame];
- return <group name={`artwork-${artwork.id}`} ref={group} position={artwork.position} rotation={artwork.rotation}>
+ return <group name={`artwork-${artwork.id}`} ref={group} position={artwork.position} rotation={artwork.rotation} onPointerDown={down} onPointerUp={up} onPointerOver={e=>{if(e.nativeEvent.pointerType==='mouse'){e.stopPropagation();setHover(true);document.body.style.cursor='pointer';}}} onPointerOut={e=>{if(e.nativeEvent.pointerType==='mouse'){setHover(false);document.body.style.cursor='';}}}>
+  {hover && <mesh position={[0,0,0.081]}><planeGeometry args={[w,h]}/><meshBasicMaterial color="#fffaf0" transparent opacity={0.10} depthWrite={false}/></mesh>}
   {/* Soft shadow plane and recessed back provide physical depth. */}
   <mesh position={[0,-0.008,0.002]}><planeGeometry args={[w+0.05,h+0.05]}/><meshBasicMaterial map={shadow} transparent opacity={artwork.frame === 'white' ? 0.5 : 0.3} depthWrite={false}/></mesh>
   <mesh position={[0,0,0.04]} castShadow><boxGeometry args={[w,h,0.065]}/><meshStandardMaterial color={frameColor} roughness={0.8}/></mesh>
@@ -57,8 +68,8 @@ function Frame({artwork, shadow}: {artwork:Artwork; shadow: Texture}) {
   <Label artwork={artwork}/>
  </group>;
 }
-export default function Artworks(){
+export default function Artworks({onOpen}:{onOpen:(a:Artwork,returnFocus:HTMLElement|null)=>void}){
  const shadow = useMemo(()=>{const c=document.createElement('canvas');c.width=256;c.height=256;const ctx=c.getContext('2d')!;ctx.shadowColor='rgba(54,49,43,0.7)';ctx.shadowBlur=16;ctx.fillStyle='rgba(54,49,43,0.45)';ctx.fillRect(19,19,218,218);return new CanvasTexture(c);},[]);
  useEffect(()=>()=>shadow.dispose(),[shadow]);
- return <>{artworks.map(a=><Frame key={a.id} artwork={a} shadow={shadow}/>)}</>;
+ return <>{artworks.map(a=><Frame key={a.id} artwork={a} shadow={shadow} onOpen={onOpen}/>)}</>;
 }

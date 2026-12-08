@@ -11,7 +11,8 @@ export const CAMERA_PATH_POINTS = [
   { position: [0.5, 1.6, -15],  target: [3.2, 1.6, -18.5] },     // Bend right, before the bench
   { position: [1.45, 1.6, -16.5], target: [4.2, 1.6, -19.5] },   // Pass the bench on its right
   { position: [1.7, 1.6, -17.35],  target: [4.7, 1.6, -20] }, // Continue the turn
-  { position: [1.9, 1.6, -18.1],target: [4.985, 1.6, -20] }, // Finish toward the hall collection
+  { position: [1.8, 1.6, -17.75], target: [4.85, 1.6, -20.05] }, // Ease the final look
+  { position: [1.9, 1.6, -18.1],target: [4.985, 1.6, -20.25] }, // Finish toward the hall collection
 ] as const;
 
 export const SCROLL_TRACK_VH = 700; // Native page scroll height; change in one place.

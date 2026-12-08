@@ -24,7 +24,7 @@ export function useGalleryScroll(track: RefObject<HTMLElement>) {
   const hint = document.querySelector<HTMLElement>('.scroll-hint');
   let resizing = true; let resizeFrame = 0;
   const update = (value: number) => {
-   if (resizing) return;
+   if (resizing || cameraMotion.locked) return;
    cameraMotion.progress = value;
    storeProgress(value);
    if (hint) hint.style.opacity = value > 0.005 ? '0' : '1';

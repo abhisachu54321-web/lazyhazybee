@@ -4,6 +4,7 @@ import { ContactShadows, Line, MeshReflectorMaterial } from '@react-three/drei';
 import { CanvasTexture, DoubleSide, Object3D, SRGBColorSpace, Vector3 } from 'three';
 import { CAMERA_DAMPING, positionCurve, targetCurve } from '../../lib/cameraPath';
 import { cameraMotion } from '../../lib/cameraMotion';
+import type { Artwork } from '../../data/artworks';
 import Artworks, { loadedThumbnailCount } from './Artworks';
 
 function Box({position, size, color = '#f6f3ed', roughness = 1}: {position: [number,number,number], size: [number,number,number], color?: string, roughness?: number}) {
@@ -74,14 +75,14 @@ function DebugLines({enabled}: {enabled: boolean}) {
 }
 function CameraSetup({debug, debugInfo}: {debug:boolean; debugInfo:RefObject<HTMLPreElement>}) {
  const {camera, size} = useThree(); const elapsed = useRef(0);
- useEffect(() => { if ('fov' in camera) { camera.fov = size.width <= 600 ? 78 : 54; camera.updateProjectionMatrix(); } }, [camera, size.width]);
+ useEffect(() => { if ('fov' in camera) { camera.fov = size.width <= 600 ? 86 : 54; camera.updateProjectionMatrix(); } }, [camera, size.width]);
  const target = useMemo(() => new Vector3(), []);
  const position = useMemo(() => new Vector3(), []);
  useFrame((_, delta) => {
   if (!cameraMotion.initialized) return;
   const alpha = 1 - Math.pow(1 - CAMERA_DAMPING, Math.min(delta, 0.1) * 60);
-  cameraMotion.damped += (cameraMotion.progress - cameraMotion.damped) * alpha;
-  if (Math.abs(cameraMotion.progress-cameraMotion.damped) < 0.000001) cameraMotion.damped = cameraMotion.progress;
+  if (!cameraMotion.locked) cameraMotion.damped += (cameraMotion.progress - cameraMotion.damped) * alpha;
+  if (!cameraMotion.locked && Math.abs(cameraMotion.progress-cameraMotion.damped) < 0.000001) cameraMotion.damped = cameraMotion.progress;
   positionCurve.getPointAt(cameraMotion.damped, position);
   targetCurve.getPointAt(cameraMotion.damped, target);
   camera.position.copy(position); camera.lookAt(target);
@@ -93,6 +94,6 @@ function CameraSetup({debug, debugInfo}: {debug:boolean; debugInfo:RefObject<HTM
  });
  return null;
 }
-export default function Gallery({debug, debugInfo}: {debug:boolean; debugInfo:RefObject<HTMLPreElement>}) {
- return <Canvas shadows frameloop="always" dpr={[1, 2]} camera={{position:[0,1.6,7], fov:54, near:0.1, far:70}} gl={{antialias:true}}><Room/><Artworks/><CameraSetup debug={debug} debugInfo={debugInfo}/><DebugLines enabled={debug}/></Canvas>;
+export default function Gallery({debug, debugInfo, onOpen}: {debug:boolean; debugInfo:RefObject<HTMLPreElement>; onOpen:(artwork:Artwork,returnFocus:HTMLElement|null)=>void}) {
+ return <Canvas shadows frameloop="always" dpr={[1, 2]} camera={{position:[0,1.6,7], fov:54, near:0.1, far:70}} gl={{antialias:true}}><Room/><Artworks onOpen={onOpen}/><CameraSetup debug={debug} debugInfo={debugInfo}/><DebugLines enabled={debug}/></Canvas>;
 }
