@@ -76,7 +76,16 @@ function DebugLines({enabled}: {enabled: boolean}) {
 }
 function CameraSetup({debug, debugInfo}: {debug:boolean; debugInfo:RefObject<HTMLPreElement>}) {
  const {camera, size} = useThree(); const elapsed = useRef(0);
- useEffect(() => { if ('fov' in camera) { camera.fov = size.width <= 600 ? 86 : 54; camera.updateProjectionMatrix(); } }, [camera, size.width]);
+ useEffect(() => {
+  if ('fov' in camera) {
+   // Preserve desktop framing. In portrait, aim for 72° horizontal, while
+   // capping vertical FOV at 108° to limit extreme wide-angle distortion.
+   const aspect = size.width / size.height;
+   const portraitFov = 2 * Math.atan(Math.tan(72 * Math.PI / 360) / aspect) * 180 / Math.PI;
+   camera.fov = aspect < 1 ? Math.max(54, Math.min(108, portraitFov)) : 54;
+   camera.updateProjectionMatrix();
+  }
+ }, [camera, size.width, size.height]);
  const target = useMemo(() => new Vector3(), []);
  const position = useMemo(() => new Vector3(), []);
  useFrame((_, delta) => {

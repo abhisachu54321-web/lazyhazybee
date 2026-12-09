@@ -9,7 +9,7 @@ export interface Artwork {
 // extend the corridor, rather than crowding the walls or the curved section.
 export const HALL_COUNT = Math.min(2, Math.floor(manifest.length / 2));
 export const CORRIDOR_COUNT = manifest.length - HALL_COUNT;
-export const CORRIDOR_EXTRA = Math.max(0, (Math.ceil(CORRIDOR_COUNT / 2) - 6) * 2.6);
+export const CORRIDOR_EXTRA = Math.max(0, (Math.ceil(CORRIDOR_COUNT / 2) - 4) * 2.6);
 const MAT_AND_BORDER = 0.09; // metres on each side of the actual image
 export const artworks: Artwork[] = manifest.map((image, index) => {
  const ratio = image.width / image.height;
@@ -27,7 +27,7 @@ export const artworks: Artwork[] = manifest.map((image, index) => {
  const side = index % 2; const slot = Math.floor(index / 2);
  const countOnWall = Math.ceil((CORRIDOR_COUNT - side) / 2);
  // A minimum 2.6m centre spacing for a maximum 1.2m-wide frame.
- const z = countOnWall <= 1 ? -3-CORRIDOR_EXTRA/2 : 4 - slot*(14+CORRIDOR_EXTRA)/(countOnWall-1);
+ const z = countOnWall <= 1 ? -4-CORRIDOR_EXTRA/2 : -slot*(10+CORRIDOR_EXTRA)/(countOnWall-1);
  return {id:image.id,thumbSrc:image.thumbSrc,fullSrc:image.fullSrc,width,height,
   position:[side ? 1.735 : -1.735,y,z],rotation:[0,side ? -Math.PI/2 : Math.PI/2,0]};
 });

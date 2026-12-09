@@ -23,8 +23,9 @@ export function useGalleryScroll(track: RefObject<HTMLElement>) {
   cameraMotion.initialized = true;
   const hint = document.querySelector<HTMLElement>('.scroll-hint');
   let resizing = true; let resizeFrame = 0;
+  let viewportWidth = window.innerWidth, viewportHeight = window.innerHeight;
   const update = (value: number) => {
-   if (resizing || cameraMotion.locked) return;
+   if (resizing || cameraMotion.locked || window.innerWidth !== viewportWidth || window.innerHeight !== viewportHeight) return;
    cameraMotion.progress = value;
    storeProgress(value);
    if (hint) hint.style.opacity = value > 0.005 ? '0' : '1';
@@ -45,6 +46,7 @@ export function useGalleryScroll(track: RefObject<HTMLElement>) {
    resizeFrame = window.setTimeout(() => {
     window.scrollTo(0, Math.round(preserved * maxScroll()));
     ScrollTrigger.refresh();
+    viewportWidth = window.innerWidth; viewportHeight = window.innerHeight;
     resizing = false;
     update(trigger.progress);
    }, 120);

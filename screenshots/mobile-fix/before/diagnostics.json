@@ -1,0 +1,770 @@
+[
+  {
+    "viewport": "390",
+    "scroll": 0,
+    "fov": 86,
+    "loadedTextures": 4,
+    "frames": [
+      {
+        "frame": 1,
+        "screen": [
+          -55,
+          433
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 3.43
+      },
+      {
+        "frame": 2,
+        "screen": [
+          445,
+          425
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 3.43
+      },
+      {
+        "frame": 3,
+        "screen": [
+          120,
+          424
+        ],
+        "centerInside": true,
+        "anyInside": true,
+        "fullyInside": true,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 10.14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "viewport": "390",
+    "scroll": 0.02,
+    "fov": 86,
+    "loadedTextures": 4,
+    "frames": [
+      {
+        "frame": 1,
+        "screen": [
+          -102,
+          435
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 2.99
+      },
+      {
+        "frame": 2,
+        "screen": [
+          501,
+          426
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 2.99
+      },
+      {
+        "frame": 3,
+        "screen": [
+          119,
+          424
+        ],
+        "centerInside": true,
+        "anyInside": true,
+        "fullyInside": true,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 9.64
+      }
+    ],
+    "errors": []
+  },
+  {
+    "viewport": "390",
+    "scroll": 0.05,
+    "fov": 86,
+    "loadedTextures": 4,
+    "frames": [
+      {
+        "frame": 1,
+        "screen": [
+          -223,
+          440
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 2.39
+      },
+      {
+        "frame": 2,
+        "screen": [
+          647,
+          427
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 2.39
+      },
+      {
+        "frame": 3,
+        "screen": [
+          118,
+          425
+        ],
+        "centerInside": true,
+        "anyInside": true,
+        "fullyInside": true,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 8.88
+      }
+    ],
+    "errors": []
+  },
+  {
+    "viewport": "390",
+    "scroll": 0.1,
+    "fov": 86,
+    "loadedTextures": 6,
+    "frames": [
+      {
+        "frame": 1,
+        "screen": [
+          -1214,
+          482
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 1.72
+      },
+      {
+        "frame": 2,
+        "screen": [
+          2201,
+          446
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 1.72
+      },
+      {
+        "frame": 3,
+        "screen": [
+          115,
+          425
+        ],
+        "centerInside": true,
+        "anyInside": true,
+        "fullyInside": true,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 7.63
+      }
+    ],
+    "errors": []
+  },
+  {
+    "viewport": "360",
+    "scroll": 0,
+    "fov": 86,
+    "loadedTextures": 4,
+    "frames": [
+      {
+        "frame": 1,
+        "screen": [
+          -39,
+          379
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 3.43
+      },
+      {
+        "frame": 2,
+        "screen": [
+          399,
+          373
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 3.43
+      },
+      {
+        "frame": 3,
+        "screen": [
+          114,
+          372
+        ],
+        "centerInside": true,
+        "anyInside": true,
+        "fullyInside": true,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 10.14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "viewport": "360",
+    "scroll": 0.02,
+    "fov": 86,
+    "loadedTextures": 4,
+    "frames": [
+      {
+        "frame": 1,
+        "screen": [
+          -80,
+          381
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 2.99
+      },
+      {
+        "frame": 2,
+        "screen": [
+          448,
+          373
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 2.99
+      },
+      {
+        "frame": 3,
+        "screen": [
+          114,
+          372
+        ],
+        "centerInside": true,
+        "anyInside": true,
+        "fullyInside": true,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 9.63
+      }
+    ],
+    "errors": []
+  },
+  {
+    "viewport": "360",
+    "scroll": 0.05,
+    "fov": 86,
+    "loadedTextures": 4,
+    "frames": [
+      {
+        "frame": 1,
+        "screen": [
+          -186,
+          386
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 2.39
+      },
+      {
+        "frame": 2,
+        "screen": [
+          577,
+          375
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 2.39
+      },
+      {
+        "frame": 3,
+        "screen": [
+          113,
+          372
+        ],
+        "centerInside": true,
+        "anyInside": true,
+        "fullyInside": true,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 8.88
+      }
+    ],
+    "errors": []
+  },
+  {
+    "viewport": "360",
+    "scroll": 0.1,
+    "fov": 86,
+    "loadedTextures": 6,
+    "frames": [
+      {
+        "frame": 1,
+        "screen": [
+          -1060,
+          423
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 1.72
+      },
+      {
+        "frame": 2,
+        "screen": [
+          1949,
+          391
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 1.72
+      },
+      {
+        "frame": 3,
+        "screen": [
+          110,
+          373
+        ],
+        "centerInside": true,
+        "anyInside": true,
+        "fullyInside": true,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 7.63
+      }
+    ],
+    "errors": []
+  },
+  {
+    "viewport": "430",
+    "scroll": 0,
+    "fov": 86,
+    "loadedTextures": 4,
+    "frames": [
+      {
+        "frame": 1,
+        "screen": [
+          -61,
+          478
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 3.43
+      },
+      {
+        "frame": 2,
+        "screen": [
+          491,
+          469
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 3.43
+      },
+      {
+        "frame": 3,
+        "screen": [
+          132,
+          468
+        ],
+        "centerInside": true,
+        "anyInside": true,
+        "fullyInside": true,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 10.14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "viewport": "430",
+    "scroll": 0.02,
+    "fov": 86,
+    "loadedTextures": 4,
+    "frames": [
+      {
+        "frame": 1,
+        "screen": [
+          -113,
+          480
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 2.99
+      },
+      {
+        "frame": 2,
+        "screen": [
+          553,
+          470
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 2.99
+      },
+      {
+        "frame": 3,
+        "screen": [
+          131,
+          469
+        ],
+        "centerInside": true,
+        "anyInside": true,
+        "fullyInside": true,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 9.63
+      }
+    ],
+    "errors": []
+  },
+  {
+    "viewport": "430",
+    "scroll": 0.05,
+    "fov": 86,
+    "loadedTextures": 4,
+    "frames": [
+      {
+        "frame": 1,
+        "screen": [
+          -247,
+          486
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 2.39
+      },
+      {
+        "frame": 2,
+        "screen": [
+          715,
+          472
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 2.39
+      },
+      {
+        "frame": 3,
+        "screen": [
+          130,
+          469
+        ],
+        "centerInside": true,
+        "anyInside": true,
+        "fullyInside": true,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 8.88
+      }
+    ],
+    "errors": []
+  },
+  {
+    "viewport": "430",
+    "scroll": 0.1,
+    "fov": 86,
+    "loadedTextures": 6,
+    "frames": [
+      {
+        "frame": 1,
+        "screen": [
+          -1344,
+          533
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 1.72
+      },
+      {
+        "frame": 2,
+        "screen": [
+          2437,
+          493
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 1.72
+      },
+      {
+        "frame": 3,
+        "screen": [
+          127,
+          469
+        ],
+        "centerInside": true,
+        "anyInside": true,
+        "fullyInside": true,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 7.63
+      }
+    ],
+    "errors": []
+  },
+  {
+    "viewport": "tablet",
+    "scroll": 0,
+    "fov": 54,
+    "loadedTextures": 4,
+    "frames": [
+      {
+        "frame": 1,
+        "screen": [
+          -171,
+          535
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 3.43
+      },
+      {
+        "frame": 2,
+        "screen": [
+          939,
+          519
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 3.43
+      },
+      {
+        "frame": 3,
+        "screen": [
+          217,
+          517
+        ],
+        "centerInside": true,
+        "anyInside": true,
+        "fullyInside": true,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 10.14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "viewport": "tablet",
+    "scroll": 0.02,
+    "fov": 54,
+    "loadedTextures": 4,
+    "frames": [
+      {
+        "frame": 1,
+        "screen": [
+          -275,
+          540
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 2.99
+      },
+      {
+        "frame": 2,
+        "screen": [
+          1063,
+          520
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 2.99
+      },
+      {
+        "frame": 3,
+        "screen": [
+          216,
+          517
+        ],
+        "centerInside": true,
+        "anyInside": true,
+        "fullyInside": true,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 9.63
+      }
+    ],
+    "errors": []
+  },
+  {
+    "viewport": "tablet",
+    "scroll": 0.05,
+    "fov": 54,
+    "loadedTextures": 4,
+    "frames": [
+      {
+        "frame": 1,
+        "screen": [
+          -543,
+          552
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 2.39
+      },
+      {
+        "frame": 2,
+        "screen": [
+          1389,
+          524
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 2.39
+      },
+      {
+        "frame": 3,
+        "screen": [
+          214,
+          518
+        ],
+        "centerInside": true,
+        "anyInside": true,
+        "fullyInside": true,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 8.88
+      }
+    ],
+    "errors": []
+  },
+  {
+    "viewport": "tablet",
+    "scroll": 0.1,
+    "fov": 54,
+    "loadedTextures": 6,
+    "frames": [
+      {
+        "frame": 1,
+        "screen": [
+          -2746,
+          646
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 1.72
+      },
+      {
+        "frame": 2,
+        "screen": [
+          4844,
+          565
+        ],
+        "centerInside": false,
+        "anyInside": false,
+        "fullyInside": false,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 1.72
+      },
+      {
+        "frame": 3,
+        "screen": [
+          207,
+          519
+        ],
+        "centerInside": true,
+        "anyInside": true,
+        "fullyInside": true,
+        "textureLoaded": true,
+        "occlusion": "none",
+        "distance": 7.63
+      }
+    ],
+    "errors": []
+  }
+]
