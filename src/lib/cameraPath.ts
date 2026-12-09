@@ -1,4 +1,5 @@
 import { CatmullRomCurve3, Vector3 } from 'three';
+import { CORRIDOR_EXTRA } from '../data/artworks';
 
 // All coordinates are metres, at eye height. Each row pairs a camera position
 // with an independently sampled look-target point. Edit the walk here only.
@@ -15,7 +16,12 @@ export const CAMERA_PATH_POINTS = [
   { position: [1.9, 1.6, -18.1],target: [4.985, 1.6, -20.25] }, // Finish toward the hall collection
 ] as const;
 
-export const SCROLL_TRACK_VH = 700; // Native page scroll height; change in one place.
+export const SCROLL_TRACK_VH = 700 + CORRIDOR_EXTRA * 18; // Native page scroll height; change in one place.
 export const CAMERA_DAMPING = 0.1; // Lerp factor at 60fps; adjusted for frame time.
-export const positionCurve = new CatmullRomCurve3(CAMERA_PATH_POINTS.map(p => new Vector3(...p.position)));
-export const targetCurve = new CatmullRomCurve3(CAMERA_PATH_POINTS.map(p => new Vector3(...p.target)));
+const shifted = CAMERA_PATH_POINTS.map((p, i) => ({
+ position: new Vector3(p.position[0],p.position[1],p.position[2]-(i>=4 ? CORRIDOR_EXTRA : 0)),
+ target: new Vector3(p.target[0],p.target[1],p.target[2]-(i>=4 ? CORRIDOR_EXTRA : 0)),
+}));
+if (CORRIDOR_EXTRA > 0) shifted.splice(4,0,{position:new Vector3(0,1.6,-7-CORRIDOR_EXTRA),target:new Vector3(1,1.6,-15-CORRIDOR_EXTRA)});
+export const positionCurve = new CatmullRomCurve3(shifted.map(p => p.position));
+export const targetCurve = new CatmullRomCurve3(shifted.map(p => p.target));

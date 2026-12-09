@@ -28,13 +28,15 @@ export default function ArtworkModal({artwork, onClose, onSelect, returnFocus}:{
   };window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey);
  },[index,onClose,onSelect]);
  return <div className="modal-backdrop" onPointerDown={e=>{if(e.target===e.currentTarget)onClose();}}>
-  <div ref={dialog} role="dialog" aria-modal="true" aria-labelledby="artwork-title" aria-describedby="artwork-description" className="art-modal">
-   <div className="modal-top flex items-center justify-between"><span>LAZYHAZYBEE · THE COLLECTION</span><button ref={close} className="close-modal" onClick={onClose} aria-label="Close artwork">Close <span aria-hidden="true">×</span></button></div>
-   <div className="modal-content"><div className="modal-image-wrap relative flex items-center justify-center">
+  <div ref={dialog} role="dialog" aria-modal="true" aria-label="Artwork viewer" className="art-modal">
+   <button ref={close} className="image-control close-modal" onClick={onClose} aria-label="Close artwork">×</button>
+   <div className="modal-image-wrap relative flex items-center justify-center">
     {imageStatus==='loading' && <span className="image-message" role="status">Loading artwork…</span>}
     {imageStatus==='error' && <div className="image-message" role="alert">Unable to load this artwork.<br/><button onClick={()=>{setImageStatus('loading');setAttempt(v=>v+1);}}>Try again</button></div>}
-    <img key={`${artwork.id}-${attempt}`} src={attempt ? `${artwork.fullSrc}${artwork.fullSrc.includes('?')?'&':'?'}retry=${attempt}` : artwork.fullSrc} alt={`${artwork.title} — placeholder artwork`} onLoad={()=>setImageStatus('loaded')} onError={()=>setImageStatus('error')} style={{visibility:imageStatus==='loaded'?'visible':'hidden'}}/>
-   </div><div className="modal-details"><div className="modal-count">ARTWORK {String(index+1).padStart(2,'0')} / {artworks.length}</div><h2 id="artwork-title">{artwork.title}</h2><p className="modal-meta">{artwork.medium} <span>·</span> {artwork.year}</p><p id="artwork-description" className="modal-description">{artwork.description}</p><div className="modal-navigation flex justify-between"><button onClick={()=>onSelect(artworks[(index-1+artworks.length)%artworks.length])} aria-label="Previous artwork">← <span>Previous</span></button><button onClick={()=>onSelect(artworks[(index+1)%artworks.length])} aria-label="Next artwork"><span>Next</span> →</button></div></div></div>
+    <img key={`${artwork.id}-${attempt}`} src={attempt ? `${artwork.fullSrc}${artwork.fullSrc.includes('?')?'&':'?'}retry=${attempt}` : artwork.fullSrc} alt={`Artwork ${index+1} of ${artworks.length}`} onLoad={()=>setImageStatus('loaded')} onError={()=>setImageStatus('error')} style={{visibility:imageStatus==='loaded'?'visible':'hidden'}}/>
+   </div>
+   <button className="image-control previous-image" onClick={()=>onSelect(artworks[(index-1+artworks.length)%artworks.length])} aria-label="Previous artwork">←</button>
+   <button className="image-control next-image" onClick={()=>onSelect(artworks[(index+1)%artworks.length])} aria-label="Next artwork">→</button>
   </div>
  </div>;
 }
